@@ -26,7 +26,7 @@
 Summary:       Tools to access and modify virtual machine disk images
 Name:          guestfs-tools
 Version:       1.46.1
-Release:       4%{?dist}.1
+Release:       5%{?dist}
 License:       GPLv2+
 
 # Build only for architectures that have a kernel
@@ -48,8 +48,17 @@ Source1:       http://download.libguestfs.org/guestfs-tools/%{source_directory}/
 Source2:       libguestfs.keyring
 %endif
 
+# Patches are maintained in the following repository:
+# https://github.com/rwmjones/guestfs-tools/commits/rhel-9.0.0
+
 # Fix virt-win-reg --version (RHBZ#1961160)
 Patch0001:     0001-win-reg-Fix-output-of-virt-win-reg-version.patch
+
+# Fix detection of Kylin Desktop (RHBZ#2025950)
+Patch0002:     0002-m4-guestfs-ocaml.m4-Fix-deprecated-warning-format.patch
+Patch0003:     0003-customize-Suppress-OCaml-warning.patch
+Patch0004:     0004-virt-inspector.rng-recognize-kalilinux-and-msdos-dis.patch
+Patch0005:     0005-virt-inspector.rng-Add-support-for-Kylin-RHBZ-199539.patch
 
 %if 0%{patches_touch_autotools}
 BuildRequires: autoconf, automake, libtool, gettext-devel
@@ -416,6 +425,10 @@ end
 
 
 %changelog
+* Tue Nov 23 2021 Richard W.M. Jones <rjones@redhat.com> - 1.46.1-5
+- Fix detection of Kylin Desktop
+  resolves: rhbz#2025950
+
 * Mon Aug 09 2021 Mohan Boddu <mboddu@redhat.com> - 1.46.1-4.1
 - Rebuilt for IMA sigs, glibc 2.34, aarch64 flags
   Related: rhbz#1991688

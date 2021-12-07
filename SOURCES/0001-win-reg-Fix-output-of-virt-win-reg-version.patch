@@ -1,7 +1,7 @@
 From 83de85e717ad525423b0eabe153b48ff8af90bd1 Mon Sep 17 00:00:00 2001
 From: "Richard W.M. Jones" <rjones@redhat.com>
 Date: Mon, 17 May 2021 15:18:04 +0100
-Subject: [PATCH] win-reg: Fix output of virt-win-reg --version
+Subject: [PATCH 1/5] win-reg: Fix output of virt-win-reg --version
 
 Before we split libguestfs and guestfs-tools the version of programs
 was exactly the same as the version of libguestfs.  This was
@@ -33,7 +33,7 @@ Fixes: https://bugzilla.redhat.com/show_bug.cgi?id=1961160
  rename win-reg/{virt-win-reg => virt-win-reg.in} (99%)
 
 diff --git a/.gitignore b/.gitignore
-index 006042a8b5..6bc509faba 100644
+index 006042a8..6bc509fa 100644
 --- a/.gitignore
 +++ b/.gitignore
 @@ -163,3 +163,4 @@ Makefile.in
@@ -42,7 +42,7 @@ index 006042a8b5..6bc509faba 100644
  /website/*.html
 +/win-reg/virt-win-reg
 diff --git a/configure.ac b/configure.ac
-index 56cfef57c9..ef412670ba 100644
+index 56cfef57..ef412670 100644
 --- a/configure.ac
 +++ b/configure.ac
 @@ -99,6 +99,8 @@ AC_CONFIG_FILES([podwrapper.pl],
@@ -55,7 +55,7 @@ index 56cfef57c9..ef412670ba 100644
  AC_CONFIG_FILES([Makefile
                   align/Makefile
 diff --git a/po-docs/podfiles b/po-docs/podfiles
-index d7ef138938..6b0c481f3d 100644
+index d7ef1389..6b0c481f 100644
 --- a/po-docs/podfiles
 +++ b/po-docs/podfiles
 @@ -26,4 +26,4 @@ sparsify/virt-sparsify.pod
@@ -65,14 +65,14 @@ index d7ef138938..6b0c481f3d 100644
 -win-reg/virt-win-reg
 +win-reg/virt-win-reg.in
 diff --git a/po/POTFILES-pl b/po/POTFILES-pl
-index 47d30fc8a5..c6520ceabf 100644
+index 47d30fc8..c6520cea 100644
 --- a/po/POTFILES-pl
 +++ b/po/POTFILES-pl
 @@ -1 +1 @@
 -win-reg/virt-win-reg
 +win-reg/virt-win-reg.in
 diff --git a/po/guestfs-tools.pot b/po/guestfs-tools.pot
-index a3be1b9521..d7e9a3a73b 100644
+index a3be1b95..d7e9a3a7 100644
 --- a/po/guestfs-tools.pot
 +++ b/po/guestfs-tools.pot
 @@ -9,7 +9,7 @@ msgstr ""
@@ -139,7 +139,7 @@ index a3be1b9521..d7e9a3a73b 100644
  msgid "virt-win-reg: {p}: could not upload registry file: {err}\n"
  msgstr ""
 diff --git a/win-reg/Makefile.am b/win-reg/Makefile.am
-index 22a22db46a..61ec066add 100644
+index 22a22db4..61ec066a 100644
 --- a/win-reg/Makefile.am
 +++ b/win-reg/Makefile.am
 @@ -17,8 +17,6 @@
@@ -163,7 +163,7 @@ diff --git a/win-reg/virt-win-reg b/win-reg/virt-win-reg.in
 similarity index 99%
 rename from win-reg/virt-win-reg
 rename to win-reg/virt-win-reg.in
-index 1a936c5d07..6d9d0a28be 100755
+index 1a936c5d..6d9d0a28 100755
 --- a/win-reg/virt-win-reg
 +++ b/win-reg/virt-win-reg.in
 @@ -1,6 +1,6 @@
