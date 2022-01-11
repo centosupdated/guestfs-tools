@@ -1,8 +1,7 @@
 From e8148241cfd6019e493269580c7fe74d62e0fbdc Mon Sep 17 00:00:00 2001
 From: Laszlo Ersek <lersek@redhat.com>
 Date: Wed, 13 Oct 2021 18:30:42 +0200
-Subject: [PATCH 4/5] virt-inspector.rng: recognize "kalilinux" and "msdos"
- distros
+Subject: [PATCH] virt-inspector.rng: recognize "kalilinux" and "msdos" distros
 
 As of libguestfs @ e597fc5317e0, the "string_of_distro" function
 [daemon/inspect_types.ml] may output "kalilinux" and "msdos" beyond what

@@ -1,7 +1,7 @@
 From 8dad474829a8f6874c01a6d85749d8fd66d192ae Mon Sep 17 00:00:00 2001
 From: Laszlo Ersek <lersek@redhat.com>
 Date: Wed, 13 Oct 2021 18:30:43 +0200
-Subject: [PATCH 5/5] virt-inspector.rng: Add support for Kylin (RHBZ#1995391).
+Subject: [PATCH] virt-inspector.rng: Add support for Kylin (RHBZ#1995391).
 
 Similar-to: b8bc491ff59cc1cc24a1935be99cee0c5edfb5be
 Signed-off-by: Laszlo Ersek <lersek@redhat.com>

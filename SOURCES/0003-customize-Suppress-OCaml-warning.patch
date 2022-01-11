@@ -1,7 +1,7 @@
 From 89617fbe8867254b8c5a77c7fd28ab7746338751 Mon Sep 17 00:00:00 2001
 From: "Richard W.M. Jones" <rjones@redhat.com>
 Date: Tue, 5 Oct 2021 20:53:25 +0100
-Subject: [PATCH 3/5] customize: Suppress OCaml warning
+Subject: [PATCH] customize: Suppress OCaml warning
 
 In OCaml 4.13:
 

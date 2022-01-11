@@ -1,7 +1,7 @@
 From 83de85e717ad525423b0eabe153b48ff8af90bd1 Mon Sep 17 00:00:00 2001
 From: "Richard W.M. Jones" <rjones@redhat.com>
 Date: Mon, 17 May 2021 15:18:04 +0100
-Subject: [PATCH 1/5] win-reg: Fix output of virt-win-reg --version
+Subject: [PATCH] win-reg: Fix output of virt-win-reg --version
 
 Before we split libguestfs and guestfs-tools the version of programs
 was exactly the same as the version of libguestfs.  This was

@@ -26,7 +26,7 @@
 Summary:       Tools to access and modify virtual machine disk images
 Name:          guestfs-tools
 Version:       1.46.1
-Release:       5%{?dist}
+Release:       6%{?dist}
 License:       GPLv2+
 
 # Build only for architectures that have a kernel
@@ -48,6 +48,9 @@ Source1:       http://download.libguestfs.org/guestfs-tools/%{source_directory}/
 Source2:       libguestfs.keyring
 %endif
 
+# Maintainer script which helps with handling patches.
+Source3:       copy-patches.sh
+
 # Patches are maintained in the following repository:
 # https://github.com/rwmjones/guestfs-tools/commits/rhel-9.0.0
 
@@ -59,6 +62,9 @@ Patch0002:     0002-m4-guestfs-ocaml.m4-Fix-deprecated-warning-format.patch
 Patch0003:     0003-customize-Suppress-OCaml-warning.patch
 Patch0004:     0004-virt-inspector.rng-recognize-kalilinux-and-msdos-dis.patch
 Patch0005:     0005-virt-inspector.rng-Add-support-for-Kylin-RHBZ-199539.patch
+
+# Clean up NetworkManager connection files (RHBZ#1980922)
+Patch0006:     0006-sysprep-remove-system-local-NetworkManager-connectio.patch
 
 %if 0%{patches_touch_autotools}
 BuildRequires: autoconf, automake, libtool, gettext-devel
@@ -425,6 +431,11 @@ end
 
 
 %changelog
+* Sat Dec 04 2021 Richard W.M. Jones <rjones@redhat.com> - 1.46.1-6
+- Clean up NetworkManager connection files
+- Add the copy-patches.sh script from virt-v2v
+  resolves: rhbz#1980922
+
 * Tue Nov 23 2021 Richard W.M. Jones <rjones@redhat.com> - 1.46.1-5
 - Fix detection of Kylin Desktop
   resolves: rhbz#2025950

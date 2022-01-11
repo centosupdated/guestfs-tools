@@ -1,7 +1,7 @@
 From 662e12ba1a2c2f06151b0f06814e6da0025cff2d Mon Sep 17 00:00:00 2001
 From: "Richard W.M. Jones" <rjones@redhat.com>
 Date: Tue, 5 Oct 2021 20:51:19 +0100
-Subject: [PATCH 2/5] m4/guestfs-ocaml.m4: Fix deprecated warning format
+Subject: [PATCH] m4/guestfs-ocaml.m4: Fix deprecated warning format
 
 In OCaml 4.13:
 
