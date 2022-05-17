@@ -1,0 +1,29 @@
+From 8dad474829a8f6874c01a6d85749d8fd66d192ae Mon Sep 17 00:00:00 2001
+From: Laszlo Ersek <lersek@redhat.com>
+Date: Wed, 13 Oct 2021 18:30:43 +0200
+Subject: [PATCH] virt-inspector.rng: Add support for Kylin (RHBZ#1995391).
+
+Similar-to: b8bc491ff59cc1cc24a1935be99cee0c5edfb5be
+Signed-off-by: Laszlo Ersek <lersek@redhat.com>
+Message-Id: <20211013163043.21837-3-lersek@redhat.com>
+Acked-by: Richard W.M. Jones <rjones@redhat.com>
+(cherry picked from commit f041a5e24d8c5850daf7ad8f8e1a284e0445266b)
+---
+ inspector/virt-inspector.rng | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/inspector/virt-inspector.rng b/inspector/virt-inspector.rng
+index 0a81538e..5b460b36 100644
+--- a/inspector/virt-inspector.rng
++++ b/inspector/virt-inspector.rng
+@@ -88,6 +88,7 @@
+         <value>frugalware</value>
+         <value>gentoo</value>
+         <value>kalilinux</value>
++        <value>kylin</value>
+         <value>linuxmint</value>
+         <value>mageia</value>
+         <value>mandriva</value>
+-- 
+2.31.1
+
