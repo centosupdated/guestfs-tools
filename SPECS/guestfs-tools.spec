@@ -18,15 +18,15 @@
 %global patches_touch_autotools 1
 
 # The source directory.
-%global source_directory 1.46-stable
+%global source_directory 1.48-stable
 
 # Filter perl provides.
 %{?perl_default_filter}
 
 Summary:       Tools to access and modify virtual machine disk images
 Name:          guestfs-tools
-Version:       1.46.1
-Release:       6%{?dist}
+Version:       1.48.2
+Release:       5%{?dist}
 License:       GPLv2+
 
 # Build only for architectures that have a kernel
@@ -52,19 +52,22 @@ Source2:       libguestfs.keyring
 Source3:       copy-patches.sh
 
 # Patches are maintained in the following repository:
-# https://github.com/rwmjones/guestfs-tools/commits/rhel-9.0.0
+# https://github.com/rwmjones/guestfs-tools/commits/rhel-9.1
 
-# Fix virt-win-reg --version (RHBZ#1961160)
-Patch0001:     0001-win-reg-Fix-output-of-virt-win-reg-version.patch
-
-# Fix detection of Kylin Desktop (RHBZ#2025950)
-Patch0002:     0002-m4-guestfs-ocaml.m4-Fix-deprecated-warning-format.patch
-Patch0003:     0003-customize-Suppress-OCaml-warning.patch
-Patch0004:     0004-virt-inspector.rng-recognize-kalilinux-and-msdos-dis.patch
-Patch0005:     0005-virt-inspector.rng-Add-support-for-Kylin-RHBZ-199539.patch
-
-# Clean up NetworkManager connection files (RHBZ#1980922)
-Patch0006:     0006-sysprep-remove-system-local-NetworkManager-connectio.patch
+# Patches.
+Patch0001:     0001-sysprep-remove-lvm2-s-default-system.devices-file.patch
+Patch0002:     0002-adopt-inversion-of-SELinux-relabeling-in-virt-custom.patch
+Patch0003:     0003-update-common-submodule.patch
+Patch0004:     0004-RHEL-Reject-use-of-libguestfs-winsupport-features-ex.patch
+Patch0005:     0005-customize-rebase-to-the-common-mlcustomize-Guest_pac.patch
+Patch0006:     0006-update-common-submodule-for-CVE-2022-2211-fix.patch
+Patch0007:     0007-cat-log-ls-tail-diff-edit-insp.-set-networking-for-k.patch
+Patch0008:     0008-get-kernel-sparsify-set-networking-for-key-ID-clevis.patch
+Patch0009:     0009-customize-add-reminder-about-key-ID-clevis.patch
+Patch0010:     0010-sysprep-set-networking-for-key-ID-clevis.patch
+Patch0011:     0011-sysprep-make-an-effort-to-cope-with-LUKS-on-LVM.patch
+Patch0012:     0012-sysprep-advise-against-cloning-VMs-with-internal-ful.patch
+Patch0013:     0013-builder-dib-Replace-On_exit.rmdir-with-On_exit.rm_rf.patch
 
 %if 0%{patches_touch_autotools}
 BuildRequires: autoconf, automake, libtool, gettext-devel
@@ -73,7 +76,7 @@ BuildRequires: autoconf, automake, libtool, gettext-devel
 # Basic build requirements.
 BuildRequires: gcc, gcc-c++
 BuildRequires: make
-BuildRequires: libguestfs-devel >= 1.45.3-1
+BuildRequires: libguestfs-devel >= 1:1.48.3-4
 BuildRequires: libguestfs-xfs
 BuildRequires: perl(Pod::Simple)
 BuildRequires: perl(Pod::Man)
@@ -115,6 +118,9 @@ BuildRequires: perl-generators
 %if 0%{verify_tarball_signature}
 BuildRequires: gnupg2
 %endif
+
+# Version containing guestfs_clevis_luks_unlock
+Requires:      libguestfs%{?_isa} >= 1:1.48.3-4
 
 # For virt-builder:
 Requires:      curl
@@ -378,6 +384,7 @@ end
 %{_bindir}/virt-sparsify
 %{_bindir}/virt-sysprep
 %{_bindir}/virt-tail
+%{_mandir}/man1/guestfs-tools-release-notes-1*.1*
 %{_mandir}/man1/virt-alignment-scan.1*
 %{_mandir}/man1/virt-builder-repository.1*
 %{_mandir}/man1/virt-builder.1*
@@ -431,6 +438,21 @@ end
 
 
 %changelog
+* Fri Jul 15 2022 Richard W.M. Jones <rjones@redhat.com> - 1.48.2-5
+- Rebase to guestfs-tools 1.48.2
+  resolves: rhbz#2059286
+- Default to --selinux-relabel in various tools
+  resolves: rhbz#2075718, rhbz#2089748
+- Add lvm system.devices cleanup operation to virt-sysprep
+  resolves: rhbz#2072493
+- Refactor virt-customize --install, --update options in common submodule
+- Add support for Clevis & Tang
+  resolves: rhbz#1809453
+- Fix CVE-2022-2211 Denial of Service in --key parameter
+  resolves: rhbz#2102721
+- Fix virt-sysprep and LUKS-on-LVM guests
+  resolves: rhbz#2106286
+
 * Sat Dec 04 2021 Richard W.M. Jones <rjones@redhat.com> - 1.46.1-6
 - Clean up NetworkManager connection files
 - Add the copy-patches.sh script from virt-v2v
