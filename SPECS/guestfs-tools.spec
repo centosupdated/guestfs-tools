@@ -26,7 +26,7 @@
 Summary:       Tools to access and modify virtual machine disk images
 Name:          guestfs-tools
 Version:       1.48.2
-Release:       5%{?dist}
+Release:       8%{?dist}
 License:       GPLv2+
 
 # Build only for architectures that have a kernel
@@ -52,7 +52,7 @@ Source2:       libguestfs.keyring
 Source3:       copy-patches.sh
 
 # Patches are maintained in the following repository:
-# https://github.com/rwmjones/guestfs-tools/commits/rhel-9.1
+# https://github.com/rwmjones/guestfs-tools/commits/rhel-9.2
 
 # Patches.
 Patch0001:     0001-sysprep-remove-lvm2-s-default-system.devices-file.patch
@@ -68,6 +68,8 @@ Patch0010:     0010-sysprep-set-networking-for-key-ID-clevis.patch
 Patch0011:     0011-sysprep-make-an-effort-to-cope-with-LUKS-on-LVM.patch
 Patch0012:     0012-sysprep-advise-against-cloning-VMs-with-internal-ful.patch
 Patch0013:     0013-builder-dib-Replace-On_exit.rmdir-with-On_exit.rm_rf.patch
+Patch0014:     0014-customize-Support-Rocky-Linux.patch
+Patch0015:     0015-RHEL-builder-Disable-opensuse-repository.patch
 
 %if 0%{patches_touch_autotools}
 BuildRequires: autoconf, automake, libtool, gettext-devel
@@ -438,6 +440,12 @@ end
 
 
 %changelog
+* Thu Nov 24 2022 Richard W.M. Jones <rjones@redhat.com> - 1.48.2-8
+- Support Rocky Linux in virt-customize
+  resolves: rhbz#2133443
+- Disable OpenSUSE repo in virt-builder
+  resolves: rhbz#2145160
+
 * Fri Jul 15 2022 Richard W.M. Jones <rjones@redhat.com> - 1.48.2-5
 - Rebase to guestfs-tools 1.48.2
   resolves: rhbz#2059286
